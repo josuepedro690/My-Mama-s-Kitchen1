@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Mama's Kitchen — Norfolk, Virginia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F2;--dark:#0A0400;--red:#C01820;--red-l:#E02830;--gold:#C88A10;--gold-l:#E8AA30;--brown:#6A2808;--cream:#FFF3E0;--warm:#F5ECD8;--text:#0A0400;--muted:#8A6040;--white:#FFFDF8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,249,242,.98);backdrop-filter:blur(20px);border-bottom:3px solid var(--red)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:700;transition:color .2s}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:white;padding:.7rem 2rem;text-decoration:none;font-size:.85rem;font-weight:700;border-radius:4px;box-shadow:0 4px 16px rgba(192,24,32,.35);transition:all .25s}
+.nav-cta:hover{background:var(--dark);transform:translateY(-2px)}
+/* HERO — full emotional impact */
+.hero{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+.hero-l{background:linear-gradient(160deg,#1A0800 0%,#2A1000 60%,#1A0800 100%);padding:6rem 4rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(200,24,32,.25),transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(200,138,16,.12),transparent 50%)}
+.hero-fire{position:absolute;font-size:22rem;opacity:.03;top:50%;right:-3rem;transform:translateY(-50%);pointer-events:none}
+.h-pill{position:relative;display:inline-flex;align-items:center;gap:.6rem;background:rgba(200,138,16,.15);border:1px solid rgba(200,138,16,.3);border-radius:50px;padding:.5rem 1.4rem;font-size:.72rem;color:var(--gold-l);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3rem;width:fit-content;animation:slideUp .8s ease both}
+.hero h1{position:relative;font-family:'Playfair Display',serif;font-size:clamp(3.5rem,6.5vw,6.5rem);color:white;line-height:.92;margin-bottom:1.2rem;animation:slideUp .8s ease both .1s}
+.hero h1 .accent{font-style:italic;color:var(--gold-l);display:block}
+.tagline{position:relative;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.5);margin-bottom:2rem;animation:slideUp .8s ease both .2s;font-family:'Playfair Display',serif}
+.hero-desc{position:relative;font-size:.97rem;color:rgba(255,255,255,.55);line-height:1.95;max-width:420px;margin-bottom:3rem;font-weight:300;animation:slideUp .8s ease both .3s}
+.hero-ctas{position:relative;display:flex;gap:1rem;flex-wrap:wrap;animation:slideUp .8s ease both .4s}
+.cta-main{background:var(--red);color:white;padding:1.1rem 3rem;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:4px;transition:all .3s;box-shadow:0 10px 30px rgba(192,24,32,.4)}
+.cta-main:hover{background:var(--red-l);transform:translateY(-3px);box-shadow:0 16px 40px rgba(192,24,32,.5)}
+.cta-sec{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);padding:1.1rem 2.5rem;text-decoration:none;font-weight:300;font-size:.95rem;border-radius:4px;transition:all .3s}
+.cta-sec:hover{background:rgba(255,255,255,.08)}
+/* PROOF STRIP */
+.hero-r{background:var(--cream);padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.proof-card{background:white;border-radius:12px;padding:1.5rem 2rem;border-left:4px solid var(--red);box-shadow:0 4px 20px rgba(0,0,0,.06);transition:all .3s}
+.proof-card:hover{transform:translateX(6px);box-shadow:0 8px 30px rgba(192,24,32,.1)}
+.pc-n{font-family:'Playfair Display',serif;font-size:2rem;font-style:italic;color:var(--dark)}
+.pc-n strong{color:var(--red)}
+.pc-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:.2rem}
+.proof-card.gold{background:var(--red);border-left-color:transparent}
+.proof-card.gold .pc-n{color:white}
+.proof-card.gold .pc-l{color:rgba(255,255,255,.5)}
+/* SOCIAL PROOF BAR */
+.spbar{background:var(--red);padding:1rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.spb-i{color:white;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.6rem}
+/* STORY SECTION */
+.story{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;background:var(--white)}
+.section-label{font-size:.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1rem;display:block}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,4rem);color:var(--dark);line-height:1;margin-bottom:1.5rem}
+.section-title em{color:var(--red);font-style:italic}
+.story p{color:var(--muted);line-height:2;margin-bottom:1.2rem;font-weight:300;font-size:1.02rem}
+.promise-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.pl-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;background:var(--warm);border-left:4px solid var(--gold)}
+.pl-icon{font-size:1.3rem;flex-shrink:0}
+.pl-text{font-weight:700;font-size:.9rem;color:var(--dark)}
+/* BIG REVIEW CARD */
+.review-card{background:var(--dark);border-radius:20px;padding:3.5rem;position:relative;overflow:hidden}
+.review-card::before{content:'"';font-family:'Playfair Display',serif;font-size:20rem;color:rgba(255,255,255,.02);position:absolute;top:-4rem;left:-1rem;line-height:1;pointer-events:none}
+.rc-stars{color:var(--gold-l);font-size:1.1rem;letter-spacing:4px;margin-bottom:1.5rem;position:relative}
+.rc-text{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,.8);line-height:1.75;margin-bottom:2rem}
+.rc-author{position:relative;display:flex;align-items:center;gap:1rem}
+.rc-avatar{width:48px;height:48px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;flex-shrink:0}
+.rc-name{color:white;font-weight:700;font-size:.9rem}
+.rc-where{color:rgba(255,255,255,.35);font-size:.75rem;margin-top:.2rem}
+/* MENU SECTION */
+.menu-sec{padding:9rem 6rem;background:var(--warm)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:5rem}
+.menu-card{background:white;border-radius:16px;padding:2.5rem;text-align:center;transition:all .35s;border:2px solid transparent}
+.menu-card:hover{border-color:rgba(192,24,32,.2);transform:translateY(-8px);box-shadow:0 24px 60px rgba(192,24,32,.1)}
+.mc-emoji{font-size:2.8rem;margin-bottom:1rem;display:block}
+.mc-name{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--dark);margin-bottom:.5rem}
+.mc-desc{color:var(--muted);font-size:.85rem;line-height:1.7;font-weight:300}
+.mc-badge{display:inline-block;background:var(--red);color:white;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.25rem .8rem;border-radius:50px;margin-bottom:.8rem}
+/* REVIEWS SECTION */
+.reviews-sec{padding:9rem 6rem;background:var(--dark)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:5rem}
+.rev-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:2.5rem;transition:all .3s}
+.rev-card:hover{background:rgba(192,24,32,.06);border-color:rgba(200,138,16,.2)}
+.rev-stars{color:var(--gold-l);letter-spacing:3px;margin-bottom:1.2rem}
+.rev-text{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,.68);line-height:1.8;margin-bottom:1.8rem;font-size:.97rem}
+.rev-author{display:flex;align-items:center;gap:.8rem}
+.rev-av{width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.88rem;flex-shrink:0}
+.rev-name{color:white;font-size:.88rem;font-weight:700}
+.rev-loc{color:rgba(255,255,255,.3);font-size:.72rem}
+/* CONTACT */
+.contact-sec{padding:9rem 6rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:8rem}
+.contact-sec h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,4rem);color:var(--dark);line-height:1;margin-bottom:1rem}
+.contact-sec h2 em{color:var(--red);font-style:italic}
+.contact-sec>div>p{color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:300}
+.contact-items{display:flex;flex-direction:column;gap:1rem}
+.ci-item{display:flex;align-items:center;gap:1.2rem;background:white;padding:1.4rem 2rem;border-radius:12px;border-left:4px solid transparent;transition:all .3s;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.ci-item:hover{border-color:var(--red);transform:translateX(6px)}
+.ci-icon{width:48px;height:48px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0}
+.ci-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.ci-value{color:var(--dark);font-size:.95rem;margin-top:.2rem;font-weight:700}
+/* HOURS CARD */
+.hours-card{background:var(--dark);border-radius:20px;padding:3.5rem}
+.hours-card h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.8rem;color:var(--gold-l);margin-bottom:2rem}
+.h-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.h-row:last-of-type{border:none}
+.h-day{color:rgba(255,255,255,.4);font-size:.9rem}
+.h-time{color:var(--gold-l);font-weight:700;font-size:.9rem}
+.h-closed{color:rgba(255,255,255,.15)}
+.cta-block{display:block;text-align:center;background:var(--red);color:white;padding:1.2rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:.95rem;margin-top:2.5rem;transition:all .3s;box-shadow:0 8px 28px rgba(192,24,32,.35)}
+.cta-block:hover{background:var(--red-l);transform:translateY(-3px)}
+/* FOOTER */
+footer{background:var(--dark);border-top:3px solid var(--red);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.ft-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:1.6rem;color:white}
+.ft-logo span{color:var(--gold-l);font-style:normal}
+.ft-copy{color:rgba(255,255,255,.3);font-size:.78rem}
+.ft-links{display:flex;gap:2.5rem}
+.ft-links a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.78rem;transition:color .2s}
+.ft-links a:hover{color:var(--gold-l)}
+@keyframes slideUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-r{display:none}.hero-l{padding:5rem 1.5rem 4rem}.spbar{padding:1.5rem}.story,.contact-sec{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}.menu-sec{padding:5rem 1.5rem}.menu-grid{grid-template-columns:1fr 1fr}.reviews-sec{padding:5rem 1.5rem}.reviews-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">My Mama's Kitchen</div>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">📍 Find Us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-fire">🍽</div>
+    <div class="h-pill">⭐ Norfolk's Best Soul Food Kitchen</div>
+    <h1>My Mama's<br><span class="accent">Kitchen</span></h1>
+    <p class="tagline">"Where every plate feels like home."</p>
+    <p class="hero-desc">The soul food Norfolk has been talking about. Real home cooking — the kind with love in every bite. Locals keep coming back. First-timers don't know what hit them.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="cta-main">🍗 See Our Menu</a>
+      <a href="#contact" class="cta-sec">📍 Find Us</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="proof-card"><div class="pc-n"><strong>⭐</strong> Norfolk's</div><div class="pc-l">Most Loved Soul Food</div></div>
+    <div class="proof-card"><div class="pc-n">Home</div><div class="pc-l">Cooked. Every Day. Fresh.</div></div>
+    <div class="proof-card"><div class="pc-n">Real</div><div class="pc-l">Recipes Passed Down for Generations</div></div>
+    <div class="proof-card gold"><div class="pc-n">Come hungry.<br>Leave happy.</div><div class="pc-l">It's Mama's Promise</div></div>
+  </div>
+</section>
+
+<div class="spbar">
+  <div class="spb-i">🍗 Soul Food Done Right</div>
+  <div class="spb-i">❤️ Family Recipes · Norfolk VA</div>
+  <div class="spb-i">🏡 Home-Cooked Every Day</div>
+  <div class="spb-i">✨ Made with Love, Always</div>
+</div>
+
+<section class="story" id="story">
+  <div>
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">Food That Feels Like <em>Home</em></h2>
+    <p>My Mama's Kitchen started with one mission: serve the kind of food that makes you close your eyes when you take the first bite. The kind of cooking that feels like a warm hug — because that's exactly what Mama always put into every dish.</p>
+    <p>Real ingredients. Real recipes. Real love in the kitchen every single day. Come as a stranger — leave feeling like family.</p>
+    <div class="promise-list">
+      <div class="pl-item"><span class="pl-icon">🍗</span><span class="pl-text">Soul food classics made fresh every day</span></div>
+      <div class="pl-item"><span class="pl-icon">❤️</span><span class="pl-text">Family recipes passed down through generations</span></div>
+      <div class="pl-item"><span class="pl-icon">🏡</span><span class="pl-text">Every customer treated like family</span></div>
+      <div class="pl-item"><span class="pl-icon">✨</span><span class="pl-text">Norfolk's home for real Southern cooking</span></div>
+    </div>
+  </div>
+  <div class="review-card">
+    <div class="rc-stars">★★★★★</div>
+    <p class="rc-text">"I have never tasted cooking like this. Every single dish was perfect — you can taste the love. My Mama's Kitchen is the best soul food in Norfolk, no question. I tell everyone about this place."</p>
+    <div class="rc-author">
+      <div class="rc-avatar">M</div>
+      <div><div class="rc-name">Maria T.</div><div class="rc-where">Norfolk, Virginia · Google Review</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div style="text-align:center">
+    <span class="section-label">Our Menu</span>
+    <h2 class="section-title">Soul Food the Way <em>Mama Made It</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><span class="mc-badge">⭐ Most Loved</span><span class="mc-emoji">🍗</span><div class="mc-name">Fried Chicken</div><div class="mc-desc">Crispy on the outside, juicy inside — made from Mama's original recipe that started it all</div></div>
+    <div class="menu-card"><span class="mc-badge">🔥 Fan Favourite</span><span class="mc-emoji">🥘</span><div class="mc-name">Mac & Cheese</div><div class="mc-desc">The real thing — oven-baked, creamy, cheesy. Locals say it's the best they've ever had</div></div>
+    <div class="menu-card"><span class="mc-badge">💛 Classic</span><span class="mc-emoji">🌿</span><div class="mc-name">Collard Greens</div><div class="mc-desc">Slow-cooked the Southern way — tender, seasoned right, full of flavour</div></div>
+    <div class="menu-card"><span class="mc-badge">🏡 Home Style</span><span class="mc-emoji">🍞</span><div class="mc-name">Cornbread</div><div class="mc-desc">Baked fresh every day — golden, warm, and perfect with everything on the menu</div></div>
+    <div class="menu-card"><span class="mc-badge">🐟 Special</span><span class="mc-emoji">🐟</span><div class="mc-name">Fried Catfish</div><div class="mc-desc">Southern-style, golden and crispy — the Friday special everyone waits for all week</div></div>
+    <div class="menu-card"><span class="mc-badge">🍰 Sweet</span><span class="mc-emoji">🍰</span><div class="mc-name">Sweet Potato Pie</div><div class="mc-desc">Mama's dessert. Don't leave without a slice. You'll regret it if you do.</div></div>
+  </div>
+</section>
+
+<section class="reviews-sec" id="reviews">
+  <div style="text-align:center">
+    <span class="section-label" style="color:var(--gold)">What People Say</span>
+    <h2 class="section-title" style="color:white">Norfolk Loves <em style="color:var(--gold-l)">My Mama's Kitchen</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"This is the best soul food I've eaten in my life. The fried chicken is perfection. The mac and cheese is ridiculous. If you are in Norfolk and you don't go here, you are making a mistake."</p><div class="rev-author"><div class="rev-av">D</div><div><div class="rev-name">David R.</div><div class="rev-loc">Norfolk, VA · Google</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Walked in a stranger, left feeling like family. The food is incredible — you can taste that it's made with real love. Sweet potato pie alone is worth the trip. I will be back every week."</p><div class="rev-author"><div class="rev-av">J</div><div><div class="rev-name">Jennifer K.</div><div class="rev-loc">Virginia Beach · Google</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"My grandmother used to cook like this. I didn't think I'd ever taste food like that again. My Mama's Kitchen brought it all back. Incredible. Norfolk is lucky to have this place."</p><div class="rev-author"><div class="rev-av">R</div><div><div class="rev-name">Robert M.</div><div class="rev-loc">Norfolk, VA · Google</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div>
+    <span class="section-label">Come Visit</span>
+    <h2>Find <em>My Mama's Kitchen</em> in Norfolk</h2>
+    <p>We're right here in Norfolk, Virginia — come hungry and leave happy. Every day we cook fresh with the same love Mama always had. Walk in, sit down, and let us take care of you.</p>
+    <div class="contact-items">
+      <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-value">Norfolk, Virginia</div></div></div>
+      <div class="ci-item"><div class="ci-icon">📘</div><div><div class="ci-label">Facebook</div><div class="ci-value">My Mama's Kitchen Norfolk</div></div></div>
+      <div class="ci-item"><div class="ci-icon">🍗</div><div><div class="ci-label">Speciality</div><div class="ci-value">Soul Food · Home Cooking · Daily Specials</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hours-card">
+      <h3>We're Open</h3>
+      <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">11:00 AM – 8:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">10:00 AM – 6:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-closed">Closed · Rest Day</span></div>
+      <a href="#menu" class="cta-block">🍗 See Our Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo">My Mama's <span>Kitchen</span></div>
+  <div class="ft-copy">© 2025 My Mama's Kitchen · Norfolk, Virginia · Made with ❤️</div>
+  <div class="ft-links"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#contact">Visit</a></div>
+</footer>
+</body>
+</html>
